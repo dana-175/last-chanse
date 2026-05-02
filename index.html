@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dana Alqalam | Freelancer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --blue-dark: #0D2137; --blue-mid: #1A5276; --blue-light: #AED6F1; --blue-pale: #EBF5FB; --accent: #2E86C1; --white: #ffffff; --text: #1B2A38; }
+    body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #EBF5FB 0%, #D6EAF8 50%, #AED6F1 100%); min-height: 100vh; color: var(--text); }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(46,134,193,0.15) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; }
+    .avatar { width: 130px; height: 130px; border-radius: 50%; border: 4px solid var(--accent); object-fit: cover; margin-bottom: 24px; box-shadow: 0 8px 32px rgba(46,134,193,0.3); animation: fadeDown 0.8s ease both; }
+    .hero h1 { font-size: 2.8rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 10px; animation: fadeDown 0.9s ease both; }
+    .hero .title { font-size: 1.1rem; color: var(--accent); font-weight: 500; margin-bottom: 16px; animation: fadeDown 1s ease both; }
+    .hero .bio { font-size: 0.97rem; color: #2C3E50; max-width: 520px; line-height: 1.8; margin-bottom: 28px; animation: fadeDown 1.1s ease both; }
+    .section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin: 12px 0 10px; }
+    .social-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; animation: fadeDown 1.2s ease both; }
+    .social-links a { display: flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 50px; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: all 0.3s ease; }
+    .btn-primary { background: var(--blue-dark); color: white; }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-outline { background: white; color: var(--blue-dark); border: 2px solid var(--blue-dark); }
+    .btn-outline:hover { background: var(--blue-pale); transform: translateY(-2px); }
+    .btn-red { background: #E74C3C; color: white; }
+    .btn-red:hover { background: #C0392B; transform: translateY(-2px); }
+    .services { padding: 80px 20px; max-width: 960px; margin: 0 auto; }
+    .section-title { text-align: center; font-size: 2rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 12px; }
+    .section-sub { text-align: center; color: var(--accent); margin-bottom: 50px; font-size: 1rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+    .card { background: white; border-radius: 20px; padding: 30px 22px; box-shadow: 0 4px 24px rgba(13,33,55,0.08); transition: all 0.3s ease; border-top: 4px solid var(--accent); }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(46,134,193,0.2); }
+    .card-icon { font-size: 2.3rem; margin-bottom: 14px; }
+    .card h3 { font-size: 1.05rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; color: #555; line-height: 1.7; margin-bottom: 18px; }
+    .card .price { display: inline-block; background: var(--blue-pale); color: var(--accent); font-weight: 700; padding: 5px 14px; border-radius: 50px; font-size: 0.85rem; margin-bottom: 12px; }
+    .card a { display: block; text-align: center; background: var(--blue-dark); color: white; padding: 10px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.88rem; transition: all 0.3s ease; }
+    .card a:hover { background: var(--accent); }
+    .links-section { padding: 80px 20px; max-width: 720px; margin: 0 auto; }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .link-card { background: white; border-radius: 16px; padding: 18px; text-decoration: none; box-shadow: 0 4px 16px rgba(13,33,55,0.08); transition: all 0.3s ease; border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 12px; }
+    .link-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(46,134,193,0.2); }
+    .link-card .licon { font-size: 1.5rem; }
+    .link-card .lname { font-size: 0.92rem; font-weight: 700; color: var(--blue-dark); }
+    .link-card .ldesc { font-size: 0.75rem; color: #888; }
+    .skills-section { background: var(--blue-dark); padding: 80px 20px; text-align: center; }
+    .skills-section .section-title { color: white; }
+    .skills-section .section-sub { color: var(--blue-light); }
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 720px; margin: 0 auto; }
+    .skill-tag { background: rgba(255,255,255,0.1); color: white; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease; }
+    .skill-tag:hover { background: var(--accent); border-color: var(--accent); }
+    .about { padding: 80px 20px; max-width: 800px; margin: 0 auto; text-align: center; }
+    .about-box { background: white; border-radius: 24px; padding: 50px 40px; box-shadow: 0 8px 40px rgba(13,33,55,0.1); }
+    .about-box h2 { font-size: 1.8rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 16px; }
+    .about-box p { color: #555; line-height: 1.8; margin-bottom: 12px; font-size: 0.97rem; }
+    .contact { padding: 80px 20px; text-align: center; }
+    .contact-box { background: white; border-radius: 24px; padding: 50px 40px; max-width: 600px; margin: 0 auto; box-shadow: 0 8px 40px rgba(13,33,55,0.1); }
+    .contact-box h2 { font-size: 1.8rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 12px; }
+    .contact-box p { color: #555; margin-bottom: 30px; line-height: 1.7; }
+    .contact-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    footer { text-align: center; padding: 30px; color: var(--accent); font-size: 0.9rem; }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 600px) { .hero h1 { font-size: 2rem; } .contact-box, .about-box { padding: 30px 20px; } }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=200&h=200&fit=crop" alt="Dana" class="avatar">
+    <h1>Dana Alqalam</h1>
+    <p class="title">Medical Student | Freelancer | Content Creator</p>
+    <p class="bio">Professional data entry, audio transcription, and design services. Certified in Excel and working toward ICDL. Available for remote work with fast turnaround.</p>
+
+    <p class="section-label">Freelance Platforms</p>
+    <div class="social-links">
+      <a href="https://khamsat.com/data/data-entry/4177131" class="btn-primary" target="_blank">🛒 Khamsat</a>
+      <a href="https://app.ureed.com/profile/dana-255795" class="btn-primary" target="_blank">📋 Ureed</a>
+      <a href="https://alfan.link/danaalqalam5" class="btn-primary" target="_blank">🛍️ Alfan Store</a>
+    </div>
+
+    <p class="section-label">Social Media</p>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/dana-alqalam" class="btn-outline" target="_blank">💼 LinkedIn</a>
+      <a href="https://www.instagram.com/exploring_student" class="btn-outline" target="_blank">📸 Instagram</a>
+      <a href="https://www.youtube.com/@studywithme-d1o" class="btn-red" target="_blank">▶ YouTube</a>
+    </div>
+  </section>
+
+  <section class="services">
+    <h2 class="section-title">My Services</h2>
+    <p class="section-sub">Professional services delivered with accuracy and speed</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Data Entry</h3>
+        <p>Accurate data entry into Excel or Word from any source — images, PDFs, or paper — with error checking and 24-hour delivery.</p>
+        <span class="price">From $5</span>
+        <a href="https://khamsat.com/data/data-entry/4177131" target="_blank">Order Now</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎙️</div>
+        <h3>Audio Transcription</h3>
+        <p>Accurate Arabic transcription of audio recordings and videos into clean, formatted text with proofreading included.</p>
+        <span class="price">$5 / 10 min</span>
+        <a href="https://khamsat.com/audio/audio-services/4181553" target="_blank">Order Now</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🖤</div>
+        <h3>T-Shirt & Hoodie Designs</h3>
+        <p>Custom Arabic and English dark-aesthetic designs delivered as high-resolution PNG files ready for printing.</p>
+        <span class="price">From $5</span>
+        <a href="https://khamsat.com" target="_blank">Order Now</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗓️</div>
+        <h3>Weekly Planner</h3>
+        <p>A beautiful weekly planner with soft beige tones, ready to print or use digitally. Organize your tasks and goals with ease.</p>
+        <span class="price">Available Now</span>
+        <a href="https://alfan.link/danaalqalam5" target="_blank">Get It Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="links-section">
+    <h2 class="section-title">Find Me Everywhere</h2>
+    <p class="section-sub">All my platforms in one place</p>
+    <div class="links-grid">
+      <a href="https://khamsat.com/data/data-entry/4177131" class="link-card" target="_blank">
+        <span class="licon">🛒</span>
+        <div><div class="lname">Khamsat</div><div class="ldesc">Data Entry Service</div></div>
+      </a>
+      <a href="https://khamsat.com/audio/audio-services/4181553" class="link-card" target="_blank">
+        <span class="licon">🎙️</span>
+        <div><div class="lname">Khamsat Audio</div><div class="ldesc">Transcription Service</div></div>
+      </a>
+      <a href="https://app.ureed.com/profile/dana-255795" class="link-card" target="_blank">
+        <span class="licon">📋</span>
+        <div><div class="lname">Ureed</div><div class="ldesc">Freelance Projects</div></div>
+      </a>
+      <a href="https://alfan.link/danaalqalam5" class="link-card" target="_blank">
+        <span class="licon">🛍️</span>
+        <div><div class="lname">Alfan Store</div><div class="ldesc">Weekly Planner & Products</div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/dana-alqalam" class="link-card" target="_blank">
+        <span class="licon">💼</span>
+        <div><div class="lname">LinkedIn</div><div class="ldesc">Professional Profile</div></div>
+      </a>
+      <a href="https://www.instagram.com/exploring_student" class="link-card" target="_blank">
+        <span class="licon">📸</span>
+        <div><div class="lname">Instagram</div><div class="ldesc">@exploring_student</div></div>
+      </a>
+      <a href="https://www.youtube.com/@studywithme-d1o" class="link-card" target="_blank">
+        <span class="licon">▶️</span>
+        <div><div class="lname">YouTube</div><div class="ldesc">Study With Me</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="skills-section">
+    <h2 class="section-title">My Skills</h2>
+    <p class="section-sub">Always learning, always growing</p>
+    <div class="skills-grid">
+      <span class="skill-tag">Microsoft Excel</span>
+      <span class="skill-tag">Data Entry</span>
+      <span class="skill-tag">Audio Transcription</span>
+      <span class="skill-tag">ICDL (In Progress)</span>
+      <span class="skill-tag">Document Formatting</span>
+      <span class="skill-tag">Microsoft Word</span>
+      <span class="skill-tag">Graphic Design (Canva)</span>
+      <span class="skill-tag">Remote Work</span>
+      <span class="skill-tag">Healthcare</span>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-box">
+      <h2>About Me 👩‍⚕️</h2>
+      <p>I'm Dana, a first-year medical student at the University of Damascus and a freelancer passionate about delivering quality work.</p>
+      <p>I hold a Microsoft Excel certificate from Edraak and am currently working toward my ICDL certification. Volunteer experience with Mosaik Organisation.</p>
+      <p>I believe in accuracy, commitment to deadlines, and clear communication with every client.</p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="contact-box">
+      <h2>Let's Work Together 💙</h2>
+      <p>Need data entry, audio transcription, or a custom design? I'm here to help with professional results and fast delivery.</p>
+      <div class="contact-btns">
+        <a href="https://khamsat.com/data/data-entry/4177131" class="btn-primary" target="_blank" style="padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;font-size:0.95rem;">Contact via Khamsat</a>
+        <a href="https://www.linkedin.com/in/dana-alqalam" class="btn-outline" target="_blank" style="padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:700;font-size:0.95rem;border:2px solid var(--blue-dark);color:var(--blue-dark);">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Made with 💙 by Dana Alqalam © 2026</footer>
+</body>
+</html>
